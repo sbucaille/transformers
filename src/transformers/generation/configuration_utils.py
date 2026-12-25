@@ -1482,7 +1482,7 @@ class WatermarkingConfig(BaseWatermarkingConfig):
                 - "selfhash": "green" tokens selection depends on the current token itself (Algorithm 3 from the paper)
                     The downside of this scheme is that it considers all possible next tokens and can be slower than "lefthash".
         - context_width(`int`):
-            The context length of previous tokens to use in seeding. Higher context length makes watermarking more robust.
+            The number of previous tokens used to seed the green list. Higher context length makes watermarking more robust.
     """
 
     def __init__(
