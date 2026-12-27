@@ -361,8 +361,12 @@ class TorchvisionBackend(BaseImageProcessor):
             device=images.device,
         )
         if do_normalize:
+            # Mean and std dims must match image channels for in place conversion
+            inplace_mean = torch.as_tensor(image_mean).numel() in (1, images.shape[-3])
+            inplace_std = torch.as_tensor(image_std).numel() in (1, images.shape[-3])
             # Convert copied tensors inplace for speed, never the tensor of the caller
-            inplace = images.dtype != torch.float32 and not images.requires_grad
+            copied = images.dtype != torch.float32 and not images.requires_grad
+            inplace = copied and inplace_mean and inplace_std
             images = self.normalize(images.to(torch.float32), image_mean, image_std, inplace=inplace)
         elif do_rescale:
             images = self.rescale(images, rescale_factor)
